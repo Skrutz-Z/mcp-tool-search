@@ -1,0 +1,132 @@
+# A synthetic workplace: 10 services, 120 tools.
+# tool: description | parameters ("?" marks an optional one, ":int" or ":bool" a type)
+github:
+  create_issue: Open a new issue in a repository. | repo, title, body?, labels?
+  list_issues: List issues in a repository, filtered by state or label. | repo, state?, label?
+  close_issue: Close an issue. | repo, number:int
+  comment_on_issue: Add a comment to an issue or pull request. | repo, number:int, body
+  create_pull_request: Open a pull request from one branch to another. | repo, head, base, title, body?
+  list_pull_requests: List pull requests in a repository. | repo, state?, author?
+  merge_pull_request: Merge an open pull request. | repo, number:int, method?
+  request_review: Ask people to review a pull request. | repo, number:int, reviewers
+  get_file: Read a file from a repository at a given ref. | repo, path, ref?
+  search_code: Search code across repositories. | query, language?
+  list_workflow_runs: List recent CI workflow runs and their results. | repo, branch?
+  rerun_workflow: Run a failed CI workflow again. | repo, run_id:int
+slack:
+  send_message: Post a message to a channel or person. | channel, text
+  schedule_message: Schedule a message to be posted later. | channel, text, post_at
+  reply_in_thread: Reply inside an existing thread. | channel, thread_ts, text
+  search_messages: Search messages by text, person or date. | query, from_user?, after?
+  list_channels: List channels in the workspace. | include_archived?:bool
+  create_channel: Create a public or private channel. | name, private?:bool
+  invite_to_channel: Invite people to a channel. | channel, users
+  archive_channel: Archive a channel. | channel
+  set_status: Set your status text and emoji. | text, emoji?, until?
+  add_reaction: React to a message with an emoji. | channel, timestamp, emoji
+  pin_message: Pin a message in a channel. | channel, timestamp
+  get_user_profile: Get a person's title, time zone and contact details. | user
+calendar:
+  create_event: Create a calendar event and invite attendees. | title, start, end, attendees?
+  list_events: List events between two dates. | start, end
+  update_event: Change the time, title or attendees of an event. | event_id, start?, end?, title?
+  cancel_event: Cancel an event and notify attendees. | event_id, note?
+  find_free_time: Find slots when all attendees are free. | attendees, duration_minutes:int, within?
+  respond_to_invite: Accept, decline or tentatively accept an invitation. | event_id, response
+  book_room: Reserve a meeting room. | room, start, end
+  list_rooms: List meeting rooms with capacity and equipment. | building?, min_capacity?:int
+  set_working_hours: Set your working hours. | start, end, days?
+  set_out_of_office: Block time as out of office and decline meetings. | start, end, message?
+  share_calendar: Give someone access to your calendar. | user, permission
+  create_booking_link: Create a link others can use to book time with you. | duration_minutes:int, title?
+email:
+  send_email: Send an email. | to, subject, body, cc?
+  create_draft: Save an email as a draft without sending it. | to, subject, body
+  reply_to_email: Reply to an email. | email_id, body, reply_all?:bool
+  forward_email: Forward an email to someone else. | email_id, to, note?
+  search_email: Search the mailbox. | query, after?, before?
+  read_email: Read one email with its attachments listed. | email_id
+  download_attachment: Download an attachment from an email. | email_id, attachment_id
+  label_email: Add or remove a label. | email_id, label, remove?:bool
+  archive_email: Move an email out of the inbox. | email_id
+  mark_as_spam: Report an email as spam. | email_id
+  create_filter: Create a rule that handles incoming email automatically. | match, action
+  unsubscribe: Unsubscribe from a mailing list. | email_id
+crm:
+  find_account: Look up a company by name or domain. | query
+  create_account: Add a new company. | name, domain?, owner?
+  update_account: Update fields on a company record. | account_id, fields
+  find_contact: Look up a person at a customer. | query
+  create_contact: Add a person to a company. | account_id, name, email?, phone?
+  create_deal: Add a new sales opportunity. | account_id, name, amount:int, close_date?
+  update_deal_stage: Move a deal to another pipeline stage. | deal_id, stage
+  list_deals: List deals by stage, owner or close date. | stage?, owner?, closing_before?
+  log_activity: Record a call, meeting or note on an account. | account_id, kind, notes
+  list_activities: Show the history of calls, meetings and notes. | account_id
+  assign_owner: Hand an account to another sales rep. | account_id, owner
+  forecast_revenue: Forecast revenue for a quarter from open deals. | quarter
+billing:
+  create_invoice: Create an invoice for a customer. | customer_id, items, due_date?
+  send_invoice: Email an invoice to the customer. | invoice_id
+  list_invoices: List invoices by customer or status, such as overdue. | customer_id?, status?
+  void_invoice: Cancel an invoice that was issued by mistake. | invoice_id
+  refund_payment: Return money for a payment, in full or in part. | payment_id, amount?:int
+  get_payment: Look up a payment and its status. | payment_id
+  create_subscription: Start a recurring plan for a customer. | customer_id, plan
+  change_plan: Upgrade or downgrade a subscription. | subscription_id, plan
+  cancel_subscription: End a subscription now or at the period end. | subscription_id, at_period_end?:bool
+  apply_coupon: Apply a discount code to a subscription. | subscription_id, code
+  update_payment_method: Replace the card or bank account on file. | customer_id, token
+  get_balance: Show the available and pending balance. | currency?
+support:
+  create_ticket: Create a support ticket for a customer. | customer, subject, body, priority?
+  get_ticket: Read a ticket with its full conversation. | ticket_id
+  search_tickets: Search tickets by text, status or customer. | query, status?
+  reply_to_ticket: Send a public reply to the customer. | ticket_id, body
+  add_internal_note: Add a note only agents can see. | ticket_id, body
+  assign_ticket: Assign a ticket to an agent or team. | ticket_id, assignee
+  set_ticket_priority: Change how urgent a ticket is. | ticket_id, priority
+  escalate_ticket: Hand a ticket to the next support tier. | ticket_id, reason
+  merge_tickets: Combine duplicate tickets. | source_ids, target_id
+  close_ticket: Mark a ticket as solved. | ticket_id, resolution?
+  get_satisfaction_scores: Show customer satisfaction ratings over time. | start, end
+  search_help_center: Search published help articles. | query
+drive:
+  search_files: Search documents, sheets and slides. | query, owner?, type?
+  read_document: Read the text of a document. | file_id
+  create_document: Create a new document. | title, content?
+  update_document: Replace or append text in a document. | file_id, content, append?:bool
+  share_file: Give people access to a file. | file_id, users, role
+  remove_access: Take away someone's access to a file. | file_id, user
+  move_file: Move a file to another folder. | file_id, folder_id
+  create_folder: Create a folder. | name, parent_id?
+  delete_file: Move a file to the trash. | file_id
+  export_file: Export a file as PDF, Word or CSV. | file_id, format
+  list_versions: List earlier versions of a file. | file_id
+  restore_version: Roll a file back to an earlier version. | file_id, version_id
+hr:
+  find_employee: Look up an employee and their manager. | query
+  request_time_off: Submit a vacation or sick leave request. | start, end, type
+  approve_time_off: Approve or reject a leave request. | request_id, decision
+  get_leave_balance: Show remaining vacation days. | employee?
+  submit_expense: Submit an expense for reimbursement. | amount:int, category, receipt_id?
+  approve_expense: Approve or reject an expense report. | expense_id, decision
+  get_payslip: Download a payslip. | month
+  open_position: Open a new job requisition. | title, team, level?
+  list_candidates: List applicants for a job and their stage. | position_id, stage?
+  schedule_interview: Set up an interview with a candidate. | candidate_id, interviewers, start
+  start_onboarding: Start the checklist for a new hire. | employee_id, start_date
+  enroll_in_training: Sign an employee up for a course. | employee_id, course_id
+infra:
+  list_services: List running services and their health. | environment?
+  get_logs: Fetch application logs for a service. | service, since?, level?
+  get_metrics: Query metrics such as latency, errors or CPU. | service, metric, since?
+  deploy_service: Release a version of a service to an environment. | service, version, environment
+  rollback_service: Return a service to its previous release. | service, environment
+  scale_service: Change the number of replicas. | service, replicas:int
+  restart_service: Restart all instances of a service. | service, environment?
+  create_incident: Declare an incident and page the on-call engineer. | title, severity, service?
+  resolve_incident: Mark an incident as resolved. | incident_id, summary
+  who_is_on_call: Show who is on call for a team. | team
+  set_feature_flag: Turn a feature flag on or off. | flag, enabled:bool, environment?
+  rotate_secret: Replace a credential with a new one. | name

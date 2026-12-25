@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-tool-search"
+version = "0.1.0"
+description = "MCP gateway that replaces hundreds of tool definitions with search."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Shubh (Skrutz-Z)" }]
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.20",
+    "mcp>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+tool-search = "tool_search.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tool_search = ["*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
